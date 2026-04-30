@@ -1,0 +1,176 @@
+import random
+
+# Base de datos de preguntas sobre anatomía
+PREGUNTAS_ANATOMIA = [
+    {
+        "pregunta": "¿Cuántos huesos tiene un adulto humano?",
+        "opciones": ["186", "206", "226", "256"],
+        "correcta": 1  # (206 está en el índice 1)
+    },
+    {
+        "pregunta": "¿Cuál es el hueso más grande del cuerpo humano?",
+        "opciones": ["Húmero", "Tibia", "Fémur", "Peroné"],
+        "correcta": 2  # Fémur
+    },
+    {
+        "pregunta": "¿Cuántas cámaras tiene el corazón humano?",
+        "opciones": ["2", "3", "4", "5"],
+        "correcta": 2  # 4 cámaras
+    },
+    {
+        "pregunta": "¿Cuál es el órgano más grande del cuerpo humano?",
+        "opciones": ["Cerebro", "Corazón", "Hígado", "Piel"],
+        "correcta": 3  # Piel
+    },
+    {
+        "pregunta": "¿Cuántos pares de costillas tiene un humano?",
+        "opciones": ["10", "12", "14", "16"],
+        "correcta": 1  # 12 pares
+    },
+    {
+        "pregunta": "¿Cuál es el hueso más pequeño del cuerpo humano?",
+        "opciones": ["Estribo", "Yunque", "Martillo", "Vómer"],
+        "correcta": 0  # Estribo (en el oído)
+    },
+    {
+        "pregunta": "¿Cuántas vértebras tiene la columna vertebral humana?",
+        "opciones": ["28", "31", "33", "35"],
+        "correcta": 2  # 33 vértebras
+    },
+    {
+        "pregunta": "¿Cuál es la función principal de los pulmones?",
+        "opciones": ["Bombear sangre", "Intercambio de gases", "Producir hormonas", "Filtrar sangre"],
+        "correcta": 1  # Intercambio de gases
+    },
+    {
+        "pregunta": "¿Cuántas veces late el corazón por minuto en reposo?",
+        "opciones": ["40-60 latidos", "60-100 latidos", "100-140 latidos", "140-180 latidos"],
+        "correcta": 1  # 60-100 latidos
+    },
+    {
+        "pregunta": "¿Cuál es el músculo más grande del cuerpo humano?",
+        "opciones": ["Bíceps", "Glúteo mayor", "Cuádriceps", "Pectoral"],
+        "correcta": 2  # Cuádriceps
+    }
+]
+
+class JuegoAnatomia:
+    def __init__(self):
+        self.puntuacion = 0
+        self.preguntas_totales = 0
+        self.respuestas_correctas = 0
+        
+    def mostrar_bienvenida(self):
+        """Muestra el mensaje de bienvenida"""
+        print("\n" + "="*50)
+        print("   ¡BIENVENIDO AL QUIZ DE ANATOMÍA!")
+        print("="*50)
+        print(f"Preguntas totales: {len(PREGUNTAS_ANATOMIA)}\n")
+    
+    def hacer_pregunta(self, datos_pregunta, numero_pregunta):
+        """
+        Hace una pregunta individual y obtiene la respuesta del usuario
+        
+        Args:
+            datos_pregunta: Diccionario con pregunta, opciones y respuesta correcta
+            numero_pregunta: Número de la pregunta en el quiz
+        
+        Returns:
+            True si es correcta, False si es incorrecta
+        """
+        print(f"\n--- Pregunta {numero_pregunta} de {len(PREGUNTAS_ANATOMIA)} ---")
+        print(f"\n{datos_pregunta['pregunta']}\n")
+        
+        # Mostrar opciones
+        for i, opcion in enumerate(datos_pregunta['opciones'], 1):
+            print(f"  {i}. {opcion}")
+        
+        # Obtener respuesta del usuario
+        while True:
+            try:
+                respuesta_usuario = int(input("\nTu respuesta (1-4): "))
+                if 1 <= respuesta_usuario <= 4:
+                    respuesta_usuario -= 1  # Convertir a índice basado en 0
+                    break
+                else:
+                    print("¡Por favor ingresa un número entre 1 y 4!")
+            except ValueError:
+                print("¡Entrada inválida! Por favor ingresa un número.")
+        
+        # Verificar si la respuesta es correcta
+        indice_correcta = datos_pregunta['correcta']
+        es_correcta = respuesta_usuario == indice_correcta
+        
+        # Mostrar retroalimentación
+        if es_correcta:
+            print("\n✓ ¡CORRECTO! ¡Excelente trabajo!")
+            self.respuestas_correctas += 1
+            self.puntuacion += 10
+        else:
+            opcion_correcta = datos_pregunta['opciones'][indice_correcta]
+            print(f"\n✗ ¡INCORRECTO! La respuesta correcta era: {opcion_correcta}")
+            self.puntuacion += 0
+        
+        return es_correcta
+    
+    def jugar(self):
+        """Loop principal del juego"""
+        self.mostrar_bienvenida()
+        
+
+        
+        # Hacer cada pregunta
+        for i, pregunta in enumerate(preguntas_mezcladas, 1):
+            self.hacer_pregunta(pregunta, i)
+            self.preguntas_totales += 1
+        
+        # Mostrar resultados finales
+        self.mostrar_resultados()
+    
+    def mostrar_resultados(self):
+        """Muestra los resultados finales del juego y la puntuación"""
+        print("\n" + "="*50)
+        print("              ¡JUEGO TERMINADO!")
+        print("="*50)
+        print(f"\nPuntuación Final: {self.puntuacion} puntos")
+        print(f"Respuestas Correctas: {self.respuestas_correctas}/{self.preguntas_totales}")
+        
+        porcentaje = (self.respuestas_correctas / self.preguntas_totales * 100)
+        print(f"Porcentaje: {porcentaje:.1f}%")
+        
+        # Mostrar mensaje de desempeño
+        if porcentaje == 100:
+            print("\n ¡PUNTUACIÓN PERFECTA! ")
+        elif porcentaje >= 80:
+            print("\n ¡EXCELENTE!")
+        elif porcentaje >= 60:
+            print("\n ¡BUENO!")
+        elif porcentaje >= 40:
+            print("\n ¡No está mal")
+        else:
+            print("\n vas a reprobar intenta de nuevo")
+        
+        print("="*50 + "\n")
+    
+    def preguntar_repetir(self):
+        """Pregunta si el jugador quiere jugar de nuevo"""
+        while True:
+            respuesta = input("¿Quieres jugar de nuevo? (sí/no): ").lower()
+            if respuesta in [ 'si', 's']:
+                return True
+            elif respuesta in ['no', 'n']:
+                return False
+        
+
+def main():
+    """Función principal para ejecutar el juego"""
+    while True:
+        juego = JuegoAnatomia()
+        juego.jugar()
+        
+        if not juego.preguntar_repetir():
+            print("¡Gracias por jugar")
+            break
+
+if __name__ == "__main__":
+    main()
